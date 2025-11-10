@@ -1,0 +1,103 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+.env.production
+config_local.py
+
+# Data files
+*.db
+*.sqlite
+*.sqlite3
+data/*.csv
+data/*.json
+data/odds/
+data/historical/
+cache/
+logs/
+*.log
+
+# Model files (optional - uncomment if models are large)
+# models/*.pkl
+# models/*.h5
+# models/*.joblib
+# ml_models/*.pkl
+
+# Training outputs
+training_data.pkl
+training_data_fixed.pkl
+catboost_info/
+
+# Reports and exports
+exports/
+reports/
+outputs/
+*.xlsx
+
+# Backups
+backups/
+*.bak
+*_backup.*
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Documentation builds
+docs/_build/
+site/
+
+# Temporary files
+*.tmp
+*.temp
+~$*

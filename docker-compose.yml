@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  football-predict:
+    build: .
+    container_name: football-predict-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+      - ./exports:/app/exports
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - football-network
+
+  # Optional: PostgreSQL database
+  postgres:
+    image: postgres:15-alpine
+    container_name: football-predict-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: football_predictions
+      POSTGRES_USER: football_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - football-network
+    ports:
+      - "5432:5432"
+
+  # Optional: Redis for caching
+  redis:
+    image: redis:7-alpine
+    container_name: football-predict-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - football-network
+    ports:
+      - "6379:6379"
+
+networks:
+  football-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
